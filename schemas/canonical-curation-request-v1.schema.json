@@ -1,0 +1,114 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.canonical-curation-request/1.0"
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "kind": {
+      "enum": [
+        "merge",
+        "split"
+      ]
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 100,
+      "minItems": 1
+    },
+    "destinationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 100,
+      "minItems": 1
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^/"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "destinationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          }
+        },
+        "required": [
+          "store",
+          "recordId",
+          "path",
+          "sourceId",
+          "destinationId"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500000,
+      "minItems": 0
+    },
+    "actor": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "kind",
+    "sourceIds",
+    "destinationIds",
+    "assignments",
+    "actor",
+    "reason",
+    "context"
+  ],
+  "additionalProperties": false
+}

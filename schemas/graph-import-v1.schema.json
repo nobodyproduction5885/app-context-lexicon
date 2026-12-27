@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/graph-import-v1.schema.json",
+  "title": "Context Lexicon Graph Import 1.0",
+  "type": "object",
+  "required": ["schemaVersion", "nodes"],
+  "properties": {
+    "schemaVersion": { "const": "context-lexicon.graph-import/1.0" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string" },
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "title": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "id": { "type": "string" },
+          "externalId": { "type": "string" },
+          "label": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": ["lexeme", "phrase", "acronym", "abbreviation", "prefix", "suffix", "root", "concept", "domain", "process", "method", "standard", "technology"]
+          },
+          "description": { "type": "string" },
+          "language": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "features": {
+            "type": "object",
+            "properties": {
+              "letterCount": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+              "characterCount": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+              "wordCount": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+              "tokenEstimate": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+              "syllableCount": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+              "syllableConfidence": { "type": "number", "minimum": 0, "maximum": 1 },
+              "technicality": { "type": "number", "minimum": 0, "maximum": 1 },
+              "rarity": { "type": "number", "minimum": 0, "maximum": 1 },
+              "specificity": { "type": "number", "minimum": 0, "maximum": 1 },
+              "ambiguity": { "type": "number", "minimum": 0, "maximum": 1 },
+              "academicRegister": { "type": "number", "minimum": 0, "maximum": 1 },
+              "prefixes": { "type": "array", "items": { "type": "string" } },
+              "suffixes": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "relationType"],
+        "properties": {
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "relationType": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "weight": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "scaffolds": { "type": "array", "items": { "$ref": "scaffold-v1.schema.json" } },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "members"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "members": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

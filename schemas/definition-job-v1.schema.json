@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/definition-job-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.definition-job/1.0"
+    },
+    "jobId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "promptVersion": {
+      "const": "context-lexicon.definition-prompt/1.0"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 30,
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+    },
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "dataBoundary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "outputSchemaVersion": {
+          "const": "context-lexicon.definition-result/1.0"
+        }
+      },
+      "required": [
+        "task",
+        "dataBoundary",
+        "outputSchemaVersion"
+      ],
+      "additionalProperties": false
+    },
+    "requestedFields": {
+      "type": "object",
+      "properties": {
+        "shortDefinition": {
+          "type": "boolean"
+        },
+        "standardDefinition": {
+          "type": "boolean"
+        },
+        "technicalDefinition": {
+          "type": "boolean"
+        },
+        "whyItMatters": {
+          "type": "boolean"
+        },
+        "examples": {
+          "type": "boolean"
+        },
+        "nonExamples": {
+          "type": "boolean"
+        },
+        "commonMisconceptions": {
+          "type": "boolean"
+        },
+        "commonConfusions": {
+          "type": "boolean"
+        },
+        "prerequisiteSuggestions": {
+          "type": "boolean"
+        },
+        "relatedSuggestions": {
+          "type": "boolean"
+        },
+        "personalTagSuggestions": {
+          "type": "boolean"
+        },
+        "canonicalTagSuggestions": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "shortDefinition",
+        "standardDefinition",
+        "technicalDefinition",
+        "whyItMatters",
+        "examples",
+        "nonExamples",
+        "commonMisconceptions",
+        "commonConfusions",
+        "prerequisiteSuggestions",
+        "relatedSuggestions",
+        "personalTagSuggestions",
+        "canonicalTagSuggestions"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maximumExamplesPerItem": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "maximumRelatedSuggestionsPerItem": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 250
+        }
+      },
+      "required": [
+        "maximumExamplesPerItem",
+        "maximumRelatedSuggestionsPerItem"
+      ],
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "captureItemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "nodeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "glossaryEntryId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "canonicalLabel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "entryKind": {
+            "enum": [
+              "lexeme",
+              "phrase",
+              "acronym",
+              "abbreviation",
+              "prefix",
+              "suffix",
+              "root",
+              "concept",
+              "domain",
+              "process",
+              "method",
+              "standard",
+              "technology"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+          },
+          "canonicalTags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "personalTags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "minItems": 0,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "sourceContextIncluded": {
+            "type": "boolean"
+          },
+          "sourceContext": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 8000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "itemId",
+          "captureItemId",
+          "nodeId",
+          "glossaryEntryId",
+          "canonicalLabel",
+          "entryKind",
+          "language",
+          "canonicalTags",
+          "personalTags",
+          "sourceContextIncluded",
+          "sourceContext"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2000
+    },
+    "repairOfJobId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "repairItemIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "minItems": 0,
+      "maxItems": 2000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "promptVersion",
+    "createdAt",
+    "instructions",
+    "requestedFields",
+    "limits",
+    "items",
+    "repairOfJobId",
+    "repairItemIds"
+  ],
+  "additionalProperties": false,
+  "x-context-lexicon-limits": {
+    "maximumBytes": 10000000,
+    "maxDepth": 20,
+    "dangerousKeys": [
+      "__proto__",
+      "prototype",
+      "constructor"
+    ]
+  }
+}

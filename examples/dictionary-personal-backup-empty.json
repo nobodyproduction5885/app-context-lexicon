@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "context-lexicon.personal-backup/1.0",
+  "exportedAt": "2026-09-07T12:00:00.000Z",
+  "appVersion": "0.1.0",
+  "storageSchemaVersion": "context-lexicon.storage/2.0",
+  "options": {
+    "includeRawCaptureText": false,
+    "includeSourceContext": false,
+    "includeCompletedJobs": true,
+    "includeRejectedProposals": false
+  },
+  "exclusions": [
+    "raw-capture-text",
+    "source-context",
+    "rejected-proposals"
+  ],
+  "inventory": {
+    "captureBatches": 0,
+    "captureItems": 0,
+    "definitionJobs": 0,
+    "definitionProposals": 0,
+    "glossaryEntries": 0,
+    "definitionVersions": 0,
+    "learnerProfiles": 0,
+    "learningStates": 0,
+    "activityEvents": 0
+  },
+  "data": {
+    "captureBatches": [],
+    "captureItems": [],
+    "definitionJobs": [],
+    "definitionProposals": [],
+    "glossaryEntries": [],
+    "definitionVersions": [],
+    "learnerProfiles": [],
+    "learningStates": [],
+    "activityEvents": []
+  },
+  "operationReceipts": [],
+  "preferences": {
+    "language": "en"
+  },
+  "integrity": {
+    "contentHashAlgorithm": "SHA-256",
+    "canonicalizationVersion": "context-lexicon.personal-canonical-json/1.0",
+    "contentHash": "1a38ee84432f031d8502f8f4f2e3d3a405a71ed8f992457156994617e2c63265"
+  }
+}

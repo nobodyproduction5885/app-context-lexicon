@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/capture-item-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.capture-item/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "externalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "batchId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "rawCandidate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "normalizedCandidate": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 512
+    },
+    "entryKindHint": {
+      "anyOf": [
+        {
+          "enum": [
+            "lexeme",
+            "phrase",
+            "acronym",
+            "abbreviation",
+            "prefix",
+            "suffix",
+            "root",
+            "concept",
+            "domain",
+            "process",
+            "method",
+            "standard",
+            "technology"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+    },
+    "nodeId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "glossaryEntryId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identityStatus": {
+      "enum": [
+        "captured",
+        "identity-analysis",
+        "needs-decision",
+        "linked-to-existing-node",
+        "approved-new-node",
+        "deferred",
+        "rejected"
+      ]
+    },
+    "processingStatus": {
+      "enum": [
+        "captured",
+        "ready-to-define",
+        "definition-job-exported",
+        "proposal-ready",
+        "needs-repair",
+        "failed-validation",
+        "definition-accepted",
+        "complete",
+        "deferred",
+        "rejected"
+      ]
+    },
+    "personalTags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "sourceReference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "surroundingContext": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 8000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceContextExportAllowed": {
+      "type": "boolean"
+    },
+    "initialSelfLevel": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 30,
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 30,
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+    },
+    "canonicalResolution": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.canonical-resolution/1.0"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 30
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048,
+                      "pattern": "^/"
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    },
+                    "destinationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sourceId",
+                    "destinationId"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 25000,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "operationId",
+              "at",
+              "references"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "externalId",
+    "batchId",
+    "rawCandidate",
+    "normalizedCandidate",
+    "entryKindHint",
+    "language",
+    "nodeId",
+    "glossaryEntryId",
+    "identityStatus",
+    "processingStatus",
+    "personalTags",
+    "sourceReference",
+    "surroundingContext",
+    "sourceContextExportAllowed",
+    "initialSelfLevel",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false,
+  "x-context-lexicon-limits": {
+    "maximumBytes": 25000000,
+    "maxDepth": 20,
+    "dangerousKeys": [
+      "__proto__",
+      "prototype",
+      "constructor"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/learner-scaffold-snapshot-v1.schema.json",
+  "title": "Context Lexicon learner-scaffold-snapshot",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.learner-scaffold-snapshot/1.0"
+    },
+    "learnerDependent": {
+      "const": true
+    },
+    "learnerProfileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "scoringVersion": {
+      "const": "context-lexicon.practice-scoring/1.1"
+    },
+    "evaluatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 30
+    },
+    "inputsRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "cacheIdentity": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "memberNodeIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 25000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "learnerDependent",
+    "learnerProfileId",
+    "scoringVersion",
+    "evaluatedAt",
+    "inputsRevision",
+    "cacheIdentity",
+    "memberNodeIds"
+  ],
+  "additionalProperties": false
+}

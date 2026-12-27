@@ -1,0 +1,10 @@
+{
+  "name": "Context Lexicon",
+  "short_name": "Lexicon",
+  "description": "Local-first lexical-semantic graph and prompt-infusion compiler.",
+  "start_url": "./#/dashboard",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0d1729",
+  "icons": []
+}

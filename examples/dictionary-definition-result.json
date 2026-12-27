@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "context-lexicon.definition-result/1.0",
+  "jobId": "example:job",
+  "provider": {
+    "kind": "manual",
+    "name": "synthetic example",
+    "model": "none"
+  },
+  "generatedAt": "2026-09-07T12:00:00.000Z",
+  "missingItemIds": [],
+  "items": [
+    {
+      "itemId": "example:job-item",
+      "nodeId": "concept:idempotency",
+      "glossaryEntryId": "example:glossary",
+      "canonicalLabel": "Idempotency",
+      "language": "en",
+      "proposal": {
+        "shortDefinition": "Repeating an operation has the same effect as performing it once.",
+        "standardDefinition": "Repeated equivalent requests preserve the intended resulting state.",
+        "technicalDefinition": "",
+        "whyItMatters": "Retries can be safe.",
+        "examples": [],
+        "nonExamples": [],
+        "commonMisconceptions": [],
+        "commonConfusions": [],
+        "prerequisiteSuggestions": [],
+        "relatedSuggestions": [],
+        "personalTagSuggestions": [],
+        "canonicalTagSuggestions": [],
+        "confidence": 0.8,
+        "ambiguityNotes": []
+      }
+    }
+  ]
+}

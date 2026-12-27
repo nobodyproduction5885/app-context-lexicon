@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/personal-impact-report-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.personal-impact-report/1.0"
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "preservedExactId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "explicitlyRemapped": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "orphanRisk": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "unaffected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        }
+      },
+      "required": [
+        "preservedExactId",
+        "explicitlyRemapped",
+        "orphanRisk",
+        "unaffected"
+      ],
+      "additionalProperties": false
+    },
+    "affected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "enum": [
+              "captureBatches",
+              "captureItems",
+              "definitionJobs",
+              "definitionProposals",
+              "glossaryEntries",
+              "definitionVersions",
+              "learnerProfiles",
+              "learningStates",
+              "activityEvents",
+              "questionBank",
+              "questionJobs",
+              "questionProposals",
+              "practiceSessions",
+              "practiceAnswers",
+              "practiceProjections",
+              "xpLedger",
+              "achievementGrants",
+              "personalRecords",
+              "progressPolicies"
+            ]
+          },
+          "entityId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "nodeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "classification": {
+            "enum": [
+              "orphan-risk",
+              "remap-required"
+            ]
+          },
+          "proposedNodeId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "store",
+          "entityId",
+          "nodeId",
+          "classification",
+          "proposedNodeId"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 250
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "allowedNextActions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cancel",
+          "export-personal-backup",
+          "await-remapping"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 3,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "blocking",
+    "summary",
+    "affected",
+    "truncated",
+    "allowedNextActions"
+  ],
+  "additionalProperties": false,
+  "x-context-lexicon-limits": {
+    "maximumBytes": 25000000,
+    "maxDepth": 20,
+    "dangerousKeys": [
+      "__proto__",
+      "prototype",
+      "constructor"
+    ]
+  }
+}

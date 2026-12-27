@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.canonical-resolution/1.0"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "minLength": 20,
+            "maxLength": 30
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048,
+                  "pattern": "^/"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                },
+                "destinationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                }
+              },
+              "required": [
+                "path",
+                "sourceId",
+                "destinationId"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 25000,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "operationId",
+          "at",
+          "references"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "steps"
+  ],
+  "additionalProperties": false
+}

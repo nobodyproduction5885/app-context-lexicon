@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/intent-result-v1.schema.json",
+  "title": "Context Lexicon Intent Suggestion Result v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.intent-result/1.0"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "ambiguous",
+        "no-match",
+        "no-evidence"
+      ]
+    },
+    "request": {
+      "$ref": "intent-request-v1.schema.json"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identity"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "senses": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/identity"
+      }
+    },
+    "moreSenses": {
+      "type": "boolean"
+    },
+    "suggestions": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/suggestion"
+      }
+    },
+    "availableCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 250000
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CONFLICTING_SYNONYM_AND_CONTRAST"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "status",
+    "request",
+    "source",
+    "senses",
+    "moreSenses",
+    "suggestions",
+    "availableCount",
+    "truncated",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "kind": {
+          "enum": [
+            "lexeme",
+            "phrase",
+            "acronym",
+            "abbreviation",
+            "prefix",
+            "suffix",
+            "root",
+            "concept",
+            "domain",
+            "process",
+            "method",
+            "standard",
+            "technology"
+          ]
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "nodeId",
+        "label",
+        "kind",
+        "meaning"
+      ],
+      "additionalProperties": false
+    },
+    "suggestion": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "kind": {
+          "enum": [
+            "lexeme",
+            "phrase",
+            "acronym",
+            "abbreviation",
+            "prefix",
+            "suffix",
+            "root",
+            "concept",
+            "domain",
+            "process",
+            "method",
+            "standard",
+            "technology"
+          ]
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "group": {
+          "enum": [
+            "synonym",
+            "precise",
+            "related",
+            "specialist",
+            "broader",
+            "avoid"
+          ]
+        },
+        "sourceNodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "relationType": {
+          "enum": [
+            "SYNONYM_OF",
+            "ANTONYM_OF",
+            "CONTRASTS_WITH",
+            "SPECIALIZES",
+            "IS_A",
+            "NARROWER_THAN",
+            "BROADER_THAN",
+            "IN_DOMAIN",
+            "RELATED_TO",
+            "CONCEPTUAL_BRIDGE_TO",
+            "SUPPORTS_CONTEXT",
+            "CO_OCCURS_WITH",
+            "VARIANT_OF",
+            "DENOTES"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "forward",
+            "reverse"
+          ]
+        },
+        "edgeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenanceSourceIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "conflict": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nodeId",
+        "label",
+        "kind",
+        "meaning",
+        "group",
+        "sourceNodeId",
+        "relationType",
+        "direction",
+        "edgeId",
+        "confidence",
+        "provenanceSourceIds",
+        "why",
+        "conflict"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

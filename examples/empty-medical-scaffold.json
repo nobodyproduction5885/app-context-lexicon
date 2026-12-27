@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "context-lexicon.scaffold/1.0",
+  "kind": "scaffold",
+  "name": "Future 9+ syllable neuro- terminology",
+  "description": "A deliberately unoccupied scaffold waiting for future imports.",
+  "mode": "live",
+  "rule": {
+    "op": "all",
+    "rules": [
+      { "op": "compare", "field": "features.prefixes", "comparator": "includes", "value": "neuro" },
+      { "op": "compare", "field": "features.syllableCount", "comparator": "gte", "value": 9 },
+      { "op": "compare", "field": "features.letterCount", "comparator": "gte", "value": 26 },
+      { "op": "compare", "field": "features.rarity", "comparator": "gte", "value": 0.9 }
+    ]
+  },
+  "pinnedIncludes": [],
+  "pinnedExcludes": []
+}

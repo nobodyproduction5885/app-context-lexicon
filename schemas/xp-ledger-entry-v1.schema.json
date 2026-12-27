@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/xp-ledger-entry-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.xp-ledger-entry/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "learnerProfileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "sourceKind": {
+      "enum": [
+        "practice-answer",
+        "definition-accepted"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "nodeId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "occurredAt": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 30,
+      "format": "date-time"
+    },
+    "points": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "policyVersion": {
+      "const": "context-lexicon.xp-policy/1.0"
+    },
+    "reason": {
+      "enum": [
+        "correct-practice",
+        "accepted-definition"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "learnerProfileId",
+    "sourceKind",
+    "sourceId",
+    "nodeId",
+    "occurredAt",
+    "points",
+    "policyVersion",
+    "reason"
+  ],
+  "additionalProperties": false
+}

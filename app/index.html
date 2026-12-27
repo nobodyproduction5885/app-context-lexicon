@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f6fa" />
+    <meta name="description" content="Build, connect, and compile high-information vocabulary for deliberate LLM context activation." />
+    <title>Context Lexicon</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./src/ui/theme.js"></script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <link rel="stylesheet" href="./styles/theme.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+    <link rel="stylesheet" href="./styles/accessibility.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-screen">
+        <div class="boot-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <strong>Context Lexicon</strong>
+        <p role="status" aria-live="polite">Opening the local lexical-semantic graph…</p>
+      </div>
+    </div>
+    <noscript>This application requires JavaScript.</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

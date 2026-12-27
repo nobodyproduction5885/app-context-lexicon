@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/profile-v1.schema.json",
+  "title": "Context Lexicon Infusion Profile 1.0",
+  "type": "object",
+  "required": ["id", "name", "weights"],
+  "properties": {
+    "schemaVersion": { "const": "context-lexicon.infusion-profile/1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "instruction": { "type": "string" },
+    "weights": {
+      "type": "object",
+      "required": ["queryRelevance", "graphProximity", "specificity", "technicality", "rarity", "lexicalComplexity", "connectivity", "sourceConfidence", "ambiguityPenalty"],
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 5 }
+    }
+  },
+  "additionalProperties": true
+}

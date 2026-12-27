@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/scaffold-v1.schema.json",
+  "title": "Context Lexicon Scaffold 1.0",
+  "type": "object",
+  "required": ["name", "rule"],
+  "properties": {
+    "schemaVersion": { "const": "context-lexicon.scaffold/1.0" },
+    "kind": { "const": "scaffold" },
+    "id": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "mode": { "enum": ["live", "cached", "snapshot", "hybrid"] },
+    "rule": { "$ref": "#/$defs/rule" },
+    "pinnedIncludes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "pinnedExcludes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+  },
+  "$defs": {
+    "relationType": {
+      "anyOf": [
+        {
+          "enum": [
+            "IS_A", "SPECIALIZES", "BROADER_THAN", "NARROWER_THAN", "RELATED_TO", "PART_OF", "CAUSES", "AFFECTS", "MEASURES", "TREATS", "DIAGNOSES", "CONTRASTS_WITH", "PREREQUISITE_FOR", "CO_OCCURS_WITH", "DENOTES", "SYNONYM_OF", "ANTONYM_OF", "ABBREVIATES", "EXPANDS_TO", "DERIVED_FROM", "HAS_PREFIX", "HAS_SUFFIX", "HAS_ROOT", "VARIANT_OF", "TRANSLATES_TO", "IN_DOMAIN", "SUPPORTS_CONTEXT", "CONCEPTUAL_BRIDGE_TO", "HIGH_INFORMATION_ANCHOR_FOR", "COMMONLY_USED_WITH"
+          ]
+        },
+        { "type": "string", "pattern": "^X_[A-Z0-9_:]+$", "maxLength": 128 }
+      ]
+    },
+    "rule": {
+      "x-context-lexicon-limits": { "maxDepth": 16, "maxNodes": 512 },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["op", "rules"],
+          "properties": {
+            "op": { "enum": ["all", "any"] },
+            "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["op", "rule"],
+          "properties": {
+            "op": { "const": "not" },
+            "rule": { "$ref": "#/$defs/rule" }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["op", "field", "comparator", "value"],
+          "properties": {
+            "op": { "const": "compare" },
+            "field": {
+              "enum": ["canonicalLabel", "kind", "language", "features.letterCount", "features.characterCount", "features.wordCount", "features.tokenEstimate", "features.syllableCount", "features.technicality", "features.rarity", "features.specificity", "features.ambiguity", "features.academicRegister", "features.prefixes", "features.suffixes", "glossary.hasDefinition", "glossary.personalTags", "learning.selfLevel", "learning.evidenceStatus", "learning.testedMastery", "learning.currentReadiness", "learning.currentLevel", "learning.freshness", "learning.lastPracticedAt", "learning.nextPracticeAt"]
+            },
+            "comparator": { "enum": ["eq", "neq", "gt", "gte", "lt", "lte", "includes", "startsWith", "endsWith", "in"] },
+            "value": {}
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["op", "value"],
+          "properties": { "op": { "const": "tag" }, "value": { "type": "string" } },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["op", "nodeId"],
+          "properties": {
+            "op": { "const": "relatedTo" },
+            "nodeId": { "type": "string" },
+            "maxDepth": { "type": "integer", "minimum": 0, "maximum": 64 },
+            "relationTypes": {
+              "anyOf": [
+                { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/relationType" } },
+                { "type": "null" }
+              ]
+            },
+            "minimumConfidence": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,49 @@
+{
+  "name": "context-lexicon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first lexical-semantic graph and prompt-infusion compiler.",
+  "license": "MIT",
+  "keywords": [
+    "lexicon",
+    "graph",
+    "local-first",
+    "prompt-infusion"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:service-worker-lifecycle": "node scripts/service-worker-lifecycle-smoke.mjs",
+    "test:browser:optional": "node scripts/browser-smoke.mjs --optional-browser",
+    "test:responsive": "node scripts/responsive-containment-smoke.mjs",
+    "test:import-performance": "node scripts/import-performance-smoke.mjs",
+    "test:accessibility": "node scripts/accessibility-smoke.mjs",
+    "benchmark:duplicates": "node scripts/benchmark-duplicate-analysis.mjs",
+    "benchmark:duplicates:quick": "node scripts/benchmark-duplicate-analysis.mjs --quick --enforce",
+    "test:browser-import-safety": "node scripts/browser-import-safety.mjs",
+    "verify:source": "node scripts/verify-source.mjs",
+    "verify": "npm run verify:source && npm run test && npm run build && npm run test:browser && npm run test:service-worker-lifecycle && npm run test:responsive && npm run test:browser-import-safety && npm run test:import-performance && npm run test:accessibility && npm run test:dictionary-foundation && npm run test:inbox-dictionary && npm run test:practice && npm run test:curation && npm run test:personalization && npm run test:progress-persistence && npm run test:progress && npm run test:intent",
+    "verify:optional-browser": "npm run verify:source && npm run test && npm run build && npm run test:browser:optional",
+    "test:dictionary-foundation": "node scripts/dictionary-foundation-smoke.mjs",
+    "schemas:dictionary": "node scripts/generate-dictionary-schemas.mjs",
+    "benchmark:dictionary-foundation": "node scripts/benchmark-dictionary-foundation.mjs",
+    "test:inbox-dictionary": "node scripts/inbox-dictionary-workflow.mjs",
+    "benchmark:inbox-dictionary": "node scripts/benchmark-inbox-dictionary.mjs",
+    "test:practice": "node scripts/practice-workflow.mjs",
+    "benchmark:practice": "node scripts/benchmark-practice.mjs",
+    "test:curation": "node scripts/curation-workflow.mjs",
+    "test:personalization": "node scripts/personalization-workflow.mjs",
+    "benchmark:personalization": "node scripts/benchmark-personalization.mjs",
+    "test:progress-persistence": "node scripts/progress-persistence.mjs",
+    "test:progress": "node scripts/progress-workflow.mjs",
+    "benchmark:progress": "node scripts/benchmark-progress.mjs",
+    "test:intent": "node scripts/intent-workflow.mjs",
+    "benchmark:intent": "node scripts/benchmark-intent.mjs"
+  },
+  "engines": {
+    "node": ">=22.12 <25"
+  }
+}

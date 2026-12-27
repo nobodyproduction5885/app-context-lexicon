@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/learner-scaffold-v1.schema.json",
+  "title": "Context Lexicon learner-scaffold",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "cached",
+        "snapshot",
+        "hybrid"
+      ]
+    },
+    "rule": {
+      "type": "object"
+    },
+    "pinnedIncludes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 25000,
+      "uniqueItems": true
+    },
+    "pinnedExcludes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 25000,
+      "uniqueItems": true
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 25000,
+      "uniqueItems": true
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 30
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 30
+    },
+    "learnerContext": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.learner-scaffold/1.0"
+        },
+        "learnerProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        "scoringVersion": {
+          "const": "context-lexicon.practice-scoring/1.1"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "learnerProfileId",
+        "scoringVersion"
+      ],
+      "additionalProperties": false
+    },
+    "savedSnapshot": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.learner-scaffold-snapshot/1.0"
+        },
+        "learnerDependent": {
+          "const": true
+        },
+        "learnerProfileId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        "scoringVersion": {
+          "const": "context-lexicon.practice-scoring/1.1"
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 20,
+          "maxLength": 30
+        },
+        "inputsRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "cacheIdentity": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "memberNodeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "maxItems": 25000,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "learnerDependent",
+        "learnerProfileId",
+        "scoringVersion",
+        "evaluatedAt",
+        "inputsRevision",
+        "cacheIdentity",
+        "memberNodeIds"
+      ],
+      "additionalProperties": false
+    },
+    "canonicalResolution": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.canonical-resolution/1.0"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 30
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048,
+                      "pattern": "^/"
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    },
+                    "destinationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sourceId",
+                    "destinationId"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 25000,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "operationId",
+              "at",
+              "references"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "description",
+    "mode",
+    "rule",
+    "pinnedIncludes",
+    "pinnedExcludes",
+    "sourceIds",
+    "metadata",
+    "createdAt",
+    "updatedAt",
+    "learnerContext"
+  ],
+  "additionalProperties": false
+}

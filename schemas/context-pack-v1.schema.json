@@ -1,0 +1,692 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/context-pack-v1.schema.json",
+  "title": "Context Lexicon context-pack",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.context-pack/1.0"
+        },
+        "redacted": {
+          "const": true
+        },
+        "reproducible": {
+          "const": false
+        },
+        "policyId": {
+          "const": "explanatory-context"
+        },
+        "policyVersion": {
+          "const": "1.0"
+        },
+        "scoringVersion": {
+          "const": "context-lexicon.practice-scoring/1.1"
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 1000000
+        },
+        "graphRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+        },
+        "estimatedTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "selectedCanonicalIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "redacted",
+        "reproducible",
+        "policyId",
+        "policyVersion",
+        "scoringVersion",
+        "output",
+        "graphRevision",
+        "estimatedTokens",
+        "selectedCanonicalIds"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.context-pack/1.0"
+        },
+        "redacted": {
+          "const": false
+        },
+        "reproducible": {
+          "const": true
+        },
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "const": "context-lexicon.infusion/2.0"
+            },
+            "compilerVersion": {
+              "const": "deterministic-v1.2-personalized"
+            },
+            "generatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 20,
+              "maxLength": 30
+            },
+            "graphRevision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+            },
+            "profile": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "weights": {
+                  "type": "object",
+                  "properties": {
+                    "queryRelevance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "graphProximity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "specificity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "technicality": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rarity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "lexicalComplexity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "connectivity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "sourceConfidence": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "ambiguityPenalty": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "queryRelevance",
+                    "graphProximity",
+                    "specificity",
+                    "technicality",
+                    "rarity",
+                    "lexicalComplexity",
+                    "connectivity",
+                    "sourceConfidence",
+                    "ambiguityPenalty"
+                  ],
+                  "additionalProperties": false
+                },
+                "instruction": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 20000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "weights",
+                "instruction"
+              ],
+              "additionalProperties": false
+            },
+            "request": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string",
+                  "maxLength": 1000000
+                },
+                "seedNodeIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                  },
+                  "maxItems": 25000,
+                  "uniqueItems": true
+                },
+                "scaffoldIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                  },
+                  "maxItems": 2000
+                },
+                "radius": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 64
+                },
+                "minimumConfidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "maximumTerms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 500
+                },
+                "maximumTokens": {
+                  "type": "integer",
+                  "minimum": 8,
+                  "maximum": 1000000
+                },
+                "outputFormat": {
+                  "enum": [
+                    "comma",
+                    "newline",
+                    "prompt-block",
+                    "relationship-aware"
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "seedNodeIds",
+                "scaffoldIds",
+                "radius",
+                "minimumConfidence",
+                "maximumTerms",
+                "maximumTokens",
+                "outputFormat"
+              ],
+              "additionalProperties": false
+            },
+            "candidateCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 25000
+            },
+            "estimatedTokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "selectedTerms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "nodeId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 4096
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "components": {
+                    "type": "object",
+                    "properties": {
+                      "queryRelevance": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "graphProximity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "specificity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "technicality": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "rarity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "lexicalComplexity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "connectivity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "sourceConfidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "ambiguityPenalty": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "queryRelevance",
+                      "graphProximity",
+                      "specificity",
+                      "technicality",
+                      "rarity",
+                      "lexicalComplexity",
+                      "connectivity",
+                      "sourceConfidence",
+                      "ambiguityPenalty"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "selectionReason": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "contextLabels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 4096
+                    },
+                    "maxItems": 25000
+                  }
+                },
+                "required": [
+                  "nodeId",
+                  "label",
+                  "score",
+                  "components",
+                  "selectionReason",
+                  "contextLabels"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 500
+            },
+            "renderedOutput": {
+              "type": "string",
+              "maxLength": 1000000
+            },
+            "personalization": {
+              "type": "object",
+              "properties": {
+                "schemaVersion": {
+                  "const": "context-lexicon.personalization/1.0"
+                },
+                "enabled": {
+                  "const": true
+                },
+                "learnerProfileId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "scoringVersion": {
+                  "const": "context-lexicon.practice-scoring/1.1"
+                },
+                "policyId": {
+                  "const": "explanatory-context"
+                },
+                "policyVersion": {
+                  "const": "1.0"
+                },
+                "rankingInfluence": {
+                  "const": false
+                },
+                "evaluatedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "minLength": 20,
+                  "maxLength": 30
+                },
+                "selectedCanonicalIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                  },
+                  "maxItems": 500,
+                  "uniqueItems": true
+                },
+                "entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "nodeId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512,
+                        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                      },
+                      "inputs": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "selfLevel": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "evidenceStatus": {
+                                "enum": [
+                                  "untested",
+                                  "lightly-tested",
+                                  "tested",
+                                  "validated"
+                                ]
+                              },
+                              "testedMastery": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "currentReadiness": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "currentLevel": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 5
+                              },
+                              "historicalBest": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "freshness": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "lastPracticedAt": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "minLength": 20,
+                                    "maxLength": 30
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "nextPracticeAt": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "minLength": 20,
+                                    "maxLength": 30
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "scoringVersion": {
+                                "const": "context-lexicon.practice-scoring/1.1"
+                              }
+                            },
+                            "required": [
+                              "selfLevel",
+                              "evidenceStatus",
+                              "testedMastery",
+                              "currentReadiness",
+                              "currentLevel",
+                              "historicalBest",
+                              "freshness",
+                              "lastPracticedAt",
+                              "nextPracticeAt",
+                              "scoringVersion"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "definitionVersionId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 512,
+                            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "fallback",
+                          "definition-and-prerequisites",
+                          "definition-and-example",
+                          "reminder",
+                          "distinctions",
+                          "advanced-usage",
+                          "explanatory-anchor"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "prerequisiteNodeIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 512,
+                          "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                        },
+                        "maxItems": 8,
+                        "uniqueItems": true
+                      },
+                      "shortened": {
+                        "type": "boolean"
+                      },
+                      "fallback": {
+                        "enum": [
+                          null,
+                          "missing-learner",
+                          "missing-familiarity",
+                          "missing-definition"
+                        ]
+                      },
+                      "disposition": {
+                        "enum": [
+                          "added",
+                          "omitted-token-budget",
+                          "fallback-existing"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "nodeId",
+                      "inputs",
+                      "definitionVersionId",
+                      "kind",
+                      "text",
+                      "prerequisiteNodeIds",
+                      "shortened",
+                      "fallback",
+                      "disposition"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 500
+                },
+                "fallback": {
+                  "enum": [
+                    null,
+                    "missing-learner",
+                    "missing-familiarity"
+                  ]
+                },
+                "guardrail": {
+                  "enum": [
+                    "",
+                    "\nLearner guardrail: Familiarity is a learning estimate, not factual authority or professional certification. Retain medical, legal, financial and safety safeguards; verify claims against attributable evidence."
+                  ]
+                },
+                "explanationTokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 640
+                }
+              },
+              "required": [
+                "schemaVersion",
+                "enabled",
+                "learnerProfileId",
+                "scoringVersion",
+                "policyId",
+                "policyVersion",
+                "rankingInfluence",
+                "evaluatedAt",
+                "selectedCanonicalIds",
+                "entries",
+                "fallback",
+                "guardrail",
+                "explanationTokens"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "compilerVersion",
+            "generatedAt",
+            "graphRevision",
+            "profile",
+            "request",
+            "candidateCount",
+            "estimatedTokens",
+            "selectedTerms",
+            "renderedOutput",
+            "personalization"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "redacted",
+        "reproducible",
+        "manifest"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

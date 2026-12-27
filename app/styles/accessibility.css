@@ -1,0 +1,198 @@
+/* Accessibility-specific interaction states and user-preference overrides. */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible,
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible,
+.global-search input:focus-visible {
+  outline: 3px solid var(--focus, #1565d8);
+  outline-offset: 3px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0.08em 0.35em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface-raised, #fff);
+  color: var(--ink-900, #111827);
+  font: inherit;
+  font-size: 0.88em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+[inert] {
+  pointer-events: none;
+  user-select: none;
+}
+
+.modal:focus-visible {
+  outline: 3px solid var(--focus, #1565d8);
+  outline-offset: -3px;
+}
+
+.graph-keyboard-help {
+  margin-bottom: 16px;
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node > circle,
+.graph-node > rect {
+  transition: stroke-width 120ms ease, stroke 120ms ease, filter 120ms ease;
+}
+
+.graph-node:focus-visible {
+  outline: none;
+}
+
+.graph-node:focus-visible > circle:not(.graph-seed-ring),
+.graph-node:focus-visible > rect:not(.graph-seed-ring) {
+  stroke: var(--graph-node-focus-outline, #fff);
+  stroke-width: 5px;
+  filter: drop-shadow(0 0 0.35rem var(--graph-node-focus-shadow, #111827));
+}
+
+.graph-node.selected > circle:not(.graph-seed-ring),
+.graph-node.selected > rect:not(.graph-seed-ring) {
+  stroke: var(--graph-node-selected-outline, #111827);
+  stroke-width: 4px;
+}
+
+.graph-node.selected > text {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.graph-seed-ring {
+  fill: none;
+  stroke: var(--graph-seed-outline, #f6c945);
+  stroke-width: 4px;
+  stroke-dasharray: 7 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-node.seed > text::after {
+  content: " seed";
+}
+
+.legend-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  border: 2px dashed currentColor;
+  border-radius: 50%;
+  font-size: 0;
+}
+
+.graph-neighbor-row {
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.graph-text-panel {
+  margin-top: 16px;
+}
+
+.graph-text-table th[scope="row"] {
+  min-width: 240px;
+  white-space: normal;
+}
+
+.graph-text-table th[scope="row"] .muted {
+  max-width: 52ch;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.graph-text-table .page-actions {
+  flex-wrap: nowrap;
+}
+
+.graph-text-table tr[aria-current="true"] {
+  box-shadow: inset 4px 0 0 var(--focus, #1565d8);
+}
+
+@media (max-width: 760px) {
+  .graph-text-table .page-actions {
+    flex-wrap: wrap;
+  }
+
+  .graph-keyboard-help kbd {
+    margin-block: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible,
+  .input:focus-visible, .select:focus-visible, .textarea:focus-visible,
+  .global-search input:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .graph-node > circle:not(.graph-seed-ring),
+  .graph-node > rect:not(.graph-seed-ring) {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 2px;
+  }
+
+  .graph-node.selected > circle:not(.graph-seed-ring),
+  .graph-node.selected > rect:not(.graph-seed-ring),
+  .graph-node:focus-visible > circle:not(.graph-seed-ring),
+  .graph-node:focus-visible > rect:not(.graph-seed-ring) {
+    stroke: Highlight;
+    stroke-width: 5px;
+  }
+
+  .graph-seed-ring {
+    stroke: LinkText;
+  }
+
+  .graph-edge {
+    stroke: CanvasText;
+  }
+
+  .graph-text-table tr[aria-current="true"] {
+    box-shadow: inset 4px 0 0 Highlight;
+  }
+}

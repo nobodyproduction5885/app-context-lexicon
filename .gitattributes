@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Pin exact acceptance script bytes on Windows checkouts.
+scripts/Invoke-ContextLexiconInstalledAcceptance.ps1 text eol=lf

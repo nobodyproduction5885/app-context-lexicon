@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/reset-plan-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.reset-plan/1.0"
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "scope": {
+      "enum": [
+        "restore-demonstration-graph",
+        "clear-dictionary-content",
+        "clear-personal-familiarity",
+        "clear-personal-activity",
+        "reset-entire-application"
+      ]
+    },
+    "stores": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "counts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "store",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "confirmation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "consequences": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "blocking": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "scope",
+    "stores",
+    "counts",
+    "confirmation",
+    "consequences",
+    "revision",
+    "blocking"
+  ],
+  "additionalProperties": false,
+  "x-context-lexicon-limits": {
+    "maximumBytes": 25000000,
+    "maxDepth": 20,
+    "dangerousKeys": [
+      "__proto__",
+      "prototype",
+      "constructor"
+    ]
+  }
+}

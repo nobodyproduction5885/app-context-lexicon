@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Context Lexicon application mark</title>
+  <desc id="desc">An open lexicon book connected to a small semantic graph.</desc>
+  <defs>
+    <linearGradient id="cover" x1="88" y1="90" x2="423" y2="435" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#205ea8"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="page" x1="150" y1="150" x2="370" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#d8f3ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="#0b1f35"/>
+  <path d="M88 125c56-26 109-20 155 17v226c-49-39-102-45-155-18V125Z" fill="url(#cover)"/>
+  <path d="M424 125c-56-26-109-20-155 17v226c49-39 102-45 155-18V125Z" fill="#137b71"/>
+  <path d="M109 144c47-15 87-7 118 24v163c-37-22-77-27-118-13V144Z" fill="url(#page)"/>
+  <path d="M403 144c-47-15-87-7-118 24v163c37-22 77-27 118-13V144Z" fill="url(#page)"/>
+  <path d="M256 156v215" stroke="#0b1f35" stroke-width="12" stroke-linecap="round"/>
+  <path d="M143 196h54m-54 36h54m118-36h54m-54 36h54" stroke="#285d88" stroke-width="12" stroke-linecap="round"/>
+  <path d="m183 290 65-40 71 31 52-61" fill="none" stroke="#efb549" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="183" cy="290" r="17" fill="#efb549" stroke="#0b1f35" stroke-width="8"/>
+  <circle cx="248" cy="250" r="17" fill="#efb549" stroke="#0b1f35" stroke-width="8"/>
+  <circle cx="319" cy="281" r="17" fill="#efb549" stroke="#0b1f35" stroke-width="8"/>
+  <circle cx="371" cy="220" r="17" fill="#efb549" stroke="#0b1f35" stroke-width="8"/>
+</svg>

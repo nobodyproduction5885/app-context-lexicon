@@ -1,0 +1,228 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.canonical-curation-audit/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "kind": {
+      "enum": [
+        "merge",
+        "split",
+        "alias",
+        "edge"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 30
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 200,
+      "minItems": 0
+    },
+    "destinationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 200,
+      "minItems": 0
+    },
+    "sourceEvidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 25000,
+      "minItems": 0
+    },
+    "scope": {
+      "enum": [
+        "complete",
+        "graph"
+      ]
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^/"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "destinationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "action": {
+            "enum": [
+              "remap",
+              "preserve-and-resolve",
+              "invalidate",
+              "rebuild",
+              "retire-node",
+              "redirect",
+              "consolidate-edge",
+              "retire-self-edge",
+              "refresh-index",
+              "review-required",
+              "edit-alias",
+              "preferred-label",
+              "edit-edge",
+              "review-proposal"
+            ]
+          }
+        },
+        "required": [
+          "store",
+          "recordId",
+          "path",
+          "sourceId",
+          "destinationId",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500000,
+      "minItems": 0
+    },
+    "edgeHistory": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 100000,
+      "minItems": 0
+    },
+    "recordHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "enum": [
+              "nodes",
+              "canonicalAliases",
+              "edges"
+            ]
+          },
+          "recordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "after": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "store",
+          "recordId",
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100000,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "actor",
+    "reason",
+    "context",
+    "at",
+    "sourceIds",
+    "destinationIds",
+    "sourceEvidenceIds",
+    "scope",
+    "changes",
+    "edgeHistory",
+    "recordHistory"
+  ],
+  "additionalProperties": false
+}

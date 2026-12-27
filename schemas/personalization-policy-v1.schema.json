@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/personalization-policy-v1.schema.json",
+  "title": "Context Lexicon personalization-policy",
+  "const": {
+    "schemaVersion": "context-lexicon.personalization-policy/1.0",
+    "id": "explanatory-context",
+    "version": "1.0",
+    "scoringVersion": "context-lexicon.practice-scoring/1.1",
+    "rankingInfluence": false,
+    "staleThreshold": 0.7,
+    "freshnessPolicy": "cached-evidence-decay/1.0",
+    "levelThresholds": [
+      10,
+      30,
+      50,
+      70,
+      88
+    ],
+    "prerequisiteDepth": 1,
+    "maximumPrerequisites": 8,
+    "maximumExplainedTerms": 80,
+    "perEntryTokens": 160,
+    "totalExplanationTokens": 640,
+    "missingDefinition": "retain-canonical-label",
+    "missingFamiliarity": "existing-rendering",
+    "ambiguousDefinition": "accepted-preferred-exact-sense-only",
+    "highStakesGuardrail": "Familiarity is a learning estimate, not factual authority or professional certification. Retain medical, legal, financial and safety safeguards; verify claims against attributable evidence."
+  }
+}

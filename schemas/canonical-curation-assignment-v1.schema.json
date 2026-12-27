@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.canonical-curation-assignment/1.0"
+    },
+    "store": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "pattern": "^/"
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "destinationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "store",
+    "recordId",
+    "path",
+    "sourceId",
+    "destinationId"
+  ],
+  "additionalProperties": false
+}

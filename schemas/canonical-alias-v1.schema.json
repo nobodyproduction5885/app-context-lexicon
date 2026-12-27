@@ -1,0 +1,181 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.canonical-alias/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+    },
+    "kind": {
+      "enum": [
+        "lexical",
+        "abbreviation",
+        "expansion",
+        "orthographic",
+        "morphology",
+        "language-label"
+      ]
+    },
+    "preferred": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "rejected",
+        "retired"
+      ]
+    },
+    "reviewState": {
+      "enum": [
+        "reviewed",
+        "needs-review"
+      ]
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+      },
+      "maxItems": 100,
+      "minItems": 0
+    },
+    "provenance": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 30
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 30
+    },
+    "canonicalResolution": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.canonical-resolution/1.0"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 30
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048,
+                      "pattern": "^/"
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    },
+                    "destinationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sourceId",
+                    "destinationId"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 25000,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "operationId",
+              "at",
+              "references"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "nodeId",
+    "label",
+    "language",
+    "kind",
+    "preferred",
+    "confidence",
+    "status",
+    "reviewState",
+    "sourceIds",
+    "provenance",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

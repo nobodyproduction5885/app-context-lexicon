@@ -1,0 +1,25 @@
+[package]
+name = "context-lexicon"
+version = "0.1.0"
+description = "Local-first lexical-semantic graph and prompt-infusion compiler"
+edition = "2021"
+rust-version = "1.77.2"
+license = "MIT"
+
+
+categories = ["development-tools", "text-processing"]
+keywords = ["lexicon", "graph", "local-first", "tauri"]
+
+[lib]
+name = "context_lexicon_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

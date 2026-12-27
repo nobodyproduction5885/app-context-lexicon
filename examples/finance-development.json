@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "context-lexicon.graph-import/1.0",
+  "source": {
+    "kind": "llm",
+    "provider": "unspecified",
+    "model": "unspecified",
+    "title": "Finance application architecture expansion"
+  },
+  "nodes": [
+    {
+      "id": "concept:subledger-orchestration",
+      "label": "subledger orchestration",
+      "kind": "concept",
+      "description": "Coordination of specialized accounting ledgers with the general ledger and operational systems.",
+      "tags": ["finance", "accounting", "architecture"],
+      "confidence": 0.91,
+      "features": { "technicality": 0.92, "rarity": 0.76, "specificity": 0.96, "ambiguity": 0.08 }
+    },
+    {
+      "id": "term:reconciliation-idempotency",
+      "label": "reconciliation idempotency",
+      "kind": "phrase",
+      "description": "Design property ensuring repeatable reconciliation execution without duplicated accounting effects.",
+      "tags": ["finance", "accounting", "distributed-systems"],
+      "confidence": 0.86,
+      "features": { "technicality": 0.95, "rarity": 0.9, "specificity": 0.98, "ambiguity": 0.06 }
+    },
+    {
+      "id": "concept:audit-traceability",
+      "label": "audit traceability",
+      "kind": "concept",
+      "description": "Ability to reconstruct inputs, transformations, decisions, approvals, and outputs across a financial workflow.",
+      "tags": ["finance", "controls", "observability"],
+      "confidence": 0.94,
+      "features": { "technicality": 0.88, "rarity": 0.62, "specificity": 0.93, "ambiguity": 0.08 }
+    }
+  ],
+  "edges": [
+    { "source": "term:reconciliation-idempotency", "target": "concept:subledger-orchestration", "relationType": "SUPPORTS_CONTEXT", "confidence": 0.87 },
+    { "source": "concept:audit-traceability", "target": "concept:subledger-orchestration", "relationType": "RELATED_TO", "confidence": 0.9 }
+  ]
+}

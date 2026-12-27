@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-lexicon.local/schemas/practice-projection-v1.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.practice-projection/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "learnerProfileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "scoringVersion": {
+      "const": "context-lexicon.practice-scoring/1.1"
+    },
+    "selfLevel": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidenceStatus": {
+      "enum": [
+        "untested",
+        "lightly-tested",
+        "tested",
+        "validated"
+      ]
+    },
+    "testedMastery": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "freshness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "currentReadiness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "currentLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "historicalBest": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "modeCoverage": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "definition-recognition",
+          "reverse-recognition",
+          "example-identification",
+          "non-example-identification",
+          "similar-term-distinction",
+          "applied-scenario",
+          "relationship-reasoning",
+          "categorization",
+          "pair-matching",
+          "process-ordering",
+          "misconception-challenge"
+        ]
+      },
+      "maxItems": 12,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "stabilityDays": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 180
+    },
+    "lastPracticedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 30,
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nextPracticeAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 30,
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidenceCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "skippedCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "unsureCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "computedAt": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 30,
+      "format": "date-time"
+    },
+    "canonicalResolution": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "context-lexicon.canonical-resolution/1.0"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "minLength": 20,
+                "maxLength": 30
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048,
+                      "pattern": "^/"
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    },
+                    "destinationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sourceId",
+                    "destinationId"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 25000,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "operationId",
+              "at",
+              "references"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "learnerProfileId",
+    "nodeId",
+    "scoringVersion",
+    "selfLevel",
+    "evidenceStatus",
+    "testedMastery",
+    "freshness",
+    "currentReadiness",
+    "currentLevel",
+    "historicalBest",
+    "modeCoverage",
+    "stabilityDays",
+    "lastPracticedAt",
+    "nextPracticeAt",
+    "evidenceCount",
+    "skippedCount",
+    "unsureCount",
+    "explanation",
+    "computedAt"
+  ],
+  "additionalProperties": false,
+  "x-context-lexicon-limits": {
+    "maximumBytes": 25000000,
+    "maxDepth": 20,
+    "dangerousKeys": [
+      "__proto__",
+      "prototype",
+      "constructor"
+    ]
+  }
+}

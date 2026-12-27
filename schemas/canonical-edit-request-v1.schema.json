@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "context-lexicon.canonical-edit-request/1.0"
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "kind": {
+      "enum": [
+        "alias",
+        "edge"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 100,
+      "minItems": 1
+    },
+    "actor": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "kind",
+    "records",
+    "actor",
+    "reason",
+    "context"
+  ],
+  "additionalProperties": false
+}
