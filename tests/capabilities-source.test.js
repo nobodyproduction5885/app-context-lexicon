@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 
 test("repository capability pilot references real owned implementation and test paths", async () => {
   const document = JSON.parse(await readFile(resolve(root, "REPO-CAPABILITIES.json"), "utf8"));
-  assert.equal(document.repository, "Nobodyworld/app-context-lexicon");
+  assert.equal(document.repository, "nobodyproduction5885/app-context-lexicon");
   assert.equal(document.format, "nobodyworld-repo-capabilities-v1");
   assert.equal(document.coverage, "partial", "No exhaustive acceptance has been established.");
   assert.deepEqual(document.dependencies, [], "Optional consumer relationships are not required dependencies.");

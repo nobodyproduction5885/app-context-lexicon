@@ -48,7 +48,11 @@ const server = http.createServer((request, response) => {
   }
 
   const pathname = requestPathname(request.url);
-  let path = safeRequestPath(root, request.url);
+  // Development serves the same public resources copied into the distribution.
+  const resource = !useDist && /^\/(examples|schemas)\/([a-zA-Z0-9._-]+\.(?:json|md))$/.exec(pathname);
+  let path = resource
+    ? safeRequestPath(join(projectRoot, resource[1]), "/" + resource[2])
+    : safeRequestPath(root, request.url);
   if (!path) {
     sendText(response, 400, "Invalid request path.");
     return;

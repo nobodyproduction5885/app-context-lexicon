@@ -167,7 +167,7 @@ test("passing assertions and cleanup produce a passing report", () => {
   assert.deepEqual(outcome.report, { evidence: true, status: "passed", cleanup: { status: "passed" } });
 });
 
-test("all six browser harnesses import the shared cleanup contract", async () => {
+test("all six browser harnesses use the shared cleanup contract", async () => {
   const files = [
     "browser-smoke.mjs",
     "browser-import-safety.mjs",
@@ -178,7 +178,16 @@ test("all six browser harnesses import the shared cleanup contract", async () =>
   ];
   for (const file of files) {
     const source = await readFile(new URL(`../scripts/${file}`, import.meta.url), "utf8");
-    assert.match(source, /from "\.\/browser-process-cleanup\.mjs"/);
+    if (file === "browser-smoke.mjs") {
+      assert.match(source, /from "\.\/dictionary-browser-harness\.mjs"/);
+      assert.match(source, /await runBrowserHarness\("browser-smoke"/);
+      const harness = await readFile(new URL("../scripts/dictionary-browser-harness.mjs", import.meta.url), "utf8");
+      assert.match(harness, /from "\.\/browser-process-cleanup\.mjs"/);
+      assert.match(harness, /await cleanupBrowserHarness\(/);
+      assert.match(harness, /finalizeHarnessOutcome\(/);
+    } else {
+      assert.match(source, /from "\.\/browser-process-cleanup\.mjs"/);
+    }
     assert.doesNotMatch(source, /\.killed/);
   }
 });
