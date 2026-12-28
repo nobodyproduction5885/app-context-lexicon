@@ -35,7 +35,7 @@ test("native packaging keeps its locked metadata and minimal capability contract
   assert.deepEqual(tauriConfig.bundle.icon, [
     "icons/32x32.png",
     "icons/128x128.png",
-    "icons/sample@example.invalid",
+    "icons/128x128@2x.png",
     "icons/icon.ico"
   ]);
   assert.doesNotMatch(tauriConfig.app.security.csp, /127\.0\.0\.1|https?:\/\//);

@@ -1,0 +1,48 @@
+{
+  "repository": "nobodyproduction5885/app-context-lexicon",
+  "format": "nobodyworld-repo-capabilities-v1",
+  "coverage": "partial",
+  "dependencies": [],
+  "capabilities": [
+    {
+      "id": "intent.suggest",
+      "maturity": "experimental",
+      "interfaces": [
+        "desktop-ui"
+      ],
+      "limitations": [
+        "Suggestions require human review."
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "app/src/domain/intentSuggestions.js"
+        },
+        {
+          "kind": "test",
+          "reference": "tests/intent-suggestions.test.js"
+        }
+      ]
+    },
+    {
+      "id": "import.proposal-review",
+      "maturity": "experimental",
+      "interfaces": [
+        "desktop-ui"
+      ],
+      "limitations": [
+        "Review proposals individually. There is no automatic apply step."
+      ],
+      "evidence": [
+        {
+          "kind": "source",
+          "reference": "app/src/domain/importReviewWorksheet.js"
+        },
+        {
+          "kind": "test",
+          "reference": "tests/import-review-worksheet.test.js"
+        }
+      ]
+    }
+  ]
+}
