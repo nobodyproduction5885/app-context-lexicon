@@ -47,8 +47,6 @@ export function renderPacks(container, app) {
         ${resource("Finance + development graph", "Cross-domain graph import demonstrating concepts and semantic bridges.", "./examples/finance-development.json")}
         ${resource("Empty medical scaffold", "A valid structure with zero required members.", "./examples/empty-medical-scaffold.json")}
         ${resource("Cardiology Markdown", "Heading and list hierarchy automatically inferred into nodes and edges.", "./examples/cardiology.md")}
-        ${resource("Minimal keyword list", "The lowest-friction comma-delimited import tier.", "./examples/minimal-list.txt")}
-        ${resource("JSON Lines stream", "One node or edge record per line for incremental LLM output.", "./examples/jsonl-stream.jsonl")}
       </div></div>
     </article>
   </section>
