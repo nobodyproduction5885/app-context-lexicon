@@ -20,12 +20,14 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
+
+Run `npm test` to check the included Node tests. The full `verify` sequence includes a personalization workflow absent from this checkout. Check profile isolation and backup recovery with fictional entries before importing a personal dictionary.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
